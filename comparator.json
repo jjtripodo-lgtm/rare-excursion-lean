@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RareExcursionMatrixPublished.matrix_coefficient",
+    "RareExcursionRenewalPublished.renewal_law",
+    "RareExcursionRenewalPublished.renewal_size",
+    "RareExcursionRenewalPublished.example_law_exists",
+    "RareExcursionDetectorPublished.detection_regular",
+    "RareExcursionDetectorPublished.detection_critical",
+    "RareExcursionDetectorPublished.detection_heavy",
+    "RareExcursionDetectorPublished.poisson_law_unique",
+    "RareExcursionKLPublished.reverse_entropy_regular",
+    "RareExcursionKLPublished.reverse_entropy_critical",
+    "RareExcursionKLPublished.reverse_entropy_heavy"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

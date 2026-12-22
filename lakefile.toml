@@ -1,0 +1,142 @@
+name = "rareExcursion"
+version = "1.0.0"
+defaultTargets = ["RareExcursion", "Solution"]
+moreLeanArgs = ["--trust=0", "-DwarningAsError=true"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# The proofs, joined to the compared statements.
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution", "RareExcursionMatrixSolution", "RareExcursionRenewalSolution", "RareExcursionDetectorSolution", "RareExcursionKLSolution"]
+
+# The compared statements. Their proofs are left open on purpose.
+[[lean_lib]]
+name = "Challenge"
+moreLeanArgs = ["-DwarningAsError=false"]
+
+# The proof library.
+[[lean_lib]]
+name = "RareExcursion"
+srcDir = "library"
+globs = [
+  "ExcursionActualForcingMass", "ExcursionActualGoldieTail", "ExcursionActualIIDFixedDepth",
+  "ExcursionActualInfiniteTilt", "ExcursionActualIntegerCap", "ExcursionActualMellinTransfer",
+  "ExcursionActualProfile", "ExcursionActualRatioFactor", "ExcursionActualRational",
+  "ExcursionActualRenewalSeries", "ExcursionActualResidualProfiles", "ExcursionAffineDistribution",
+  "ExcursionAllRoots", "ExcursionAnalyticB", "ExcursionBetaChart", "ExcursionBetaHalfline",
+  "ExcursionBetaIntegrable", "ExcursionBetaPrimeBalance", "ExcursionBetaPrimeExample",
+  "ExcursionBetaPrimeTilt", "ExcursionBetaReflection", "ExcursionBinomialCorrector", "ExcursionBlackwell",
+  "ExcursionCappedMoment", "ExcursionCoefficientAlgebra", "ExcursionConcreteRenewal",
+  "ExcursionConvolutionFlux", "ExcursionConvolutionJoin", "ExcursionConvolutionOccupation",
+  "ExcursionCoupling", "ExcursionDriftSign", "ExcursionExplicitConstants", "ExcursionFiniteLyapunov",
+  "ExcursionFiniteTiltReversal", "ExcursionFiniteTiltedMoment", "ExcursionFixedWordTail",
+  "ExcursionFluxActual", "ExcursionFluxPotential", "ExcursionForcedAverage", "ExcursionForcing",
+  "ExcursionForcingBound", "ExcursionFreshEvolution", "ExcursionGeneralLog", "ExcursionGoldie",
+  "ExcursionGoldieOriginalLaw", "ExcursionHarmonicAverages", "ExcursionHarmonicConstant",
+  "ExcursionHarmonicEnergy", "ExcursionHarmonicJensen", "ExcursionHavretFiniteTilt",
+  "ExcursionHavretLiteralCounterexample", "ExcursionHeadlineConstants", "ExcursionHeadlineNonzero",
+  "ExcursionHeadlinePolynomial", "ExcursionIncrement", "ExcursionIndependentFixedDepth",
+  "ExcursionIndependentTilt", "ExcursionIndependentWordMoments", "ExcursionInfiniteLyapunov",
+  "ExcursionInfiniteTilt", "ExcursionInhomogeneousRenewal", "ExcursionIntegerResidual",
+  "ExcursionIntegerRoot", "ExcursionIntegratedPerturbation", "ExcursionInverseProfile",
+  "ExcursionJointStationarity", "ExcursionLogRemainderFTC", "ExcursionLogScalingTonelli",
+  "ExcursionLogWindows", "ExcursionManuscriptCoupling", "ExcursionMatrixPath", "ExcursionMellinChange",
+  "ExcursionMellinCorrectorLimit", "ExcursionMellinLogFactor", "ExcursionMellinRatioFactor",
+  "ExcursionMellinResidualLimit", "ExcursionMixedMomentSum", "ExcursionMixedPrefix",
+  "ExcursionMixedPrefixLimit", "ExcursionMobiusTail", "ExcursionMovingTail", "ExcursionNF",
+  "ExcursionNFFixedTail", "ExcursionNFGap", "ExcursionNFMarginal", "ExcursionNFStationaryTail",
+  "ExcursionNonarithmeticRigidity", "ExcursionNonintegerLyapunov", "ExcursionNonlinearCap",
+  "ExcursionNonlinearStationary", "ExcursionOccupation", "ExcursionOccupationBound",
+  "ExcursionPerpetuityAtRoot", "ExcursionPerpetuityMomentsAtRoot", "ExcursionPerturbation",
+  "ExcursionPhysicalCorrector", "ExcursionPhysicalInteger", "ExcursionPhysicalLambda",
+  "ExcursionPhysicalNoninteger", "ExcursionPositivePowerTail", "ExcursionPositiveTonelli",
+  "ExcursionPrefixExistence", "ExcursionPrefixReversal", "ExcursionProdMoments", "ExcursionProfileMeasurable",
+  "ExcursionRamp", "ExcursionRatioRemainder", "ExcursionRealMomentGap", "ExcursionRenewalEquation",
+  "ExcursionRenewalCoefficient", "ExcursionRenewalExample", "ExcursionRenewalLaw", "ExcursionRenewalLinear",
+  "ExcursionRenewalResidual", "ExcursionRenewalSize", "ExcursionRenewalVisits",
+  "ExcursionResidualCritical", "ExcursionResidualDerivative", "ExcursionResidualMellinDecompose",
+  "ExcursionResidualTailLimit", "ExcursionResidualWord", "ExcursionResonanceActual",
+  "ExcursionSecondMellinFactor", "ExcursionSignedLayerCake", "ExcursionSignedMobius", "ExcursionSmooth",
+  "ExcursionSmoothing", "ExcursionStationaryApproximation", "ExcursionStationaryExchange",
+  "ExcursionStationaryTail", "ExcursionStrictMoment", "ExcursionTailTransfer", "ExcursionTaylorJet",
+  "ExcursionTerminalCorrection", "ExcursionTiltedDrift", "ExcursionTiltedFiniteProfile",
+  "ExcursionTiltedLogJoin", "ExcursionTiltedProfileAlgebra", "ExcursionTruncation",
+  "ExcursionUniformRemainder", "ExcursionVanishingPolynomial", "ExcursionWeightedTailTest",
+  "ExcursionWindowCap", "ExcursionWindowMeans", "RareActualBlockCharacteristic", "RareActualCappedVisit",
+  "RareActualMarkMass", "RareActualRawAttempts", "RareActualRawCap", "RareActualShellCutoff",
+  "RareActualShellGrid", "RareActualStationaryGroup", "RareActualStripCost", "RareActualStripEnvelope",
+  "RareActualSuppressedGroup", "RareAffineHeavyComponent", "RareAffineScoreCovariance",
+  "RareAffineSecondMoment", "RareAncillaryExact", "RareAncillaryPadding", "RareAttemptSplitBudget",
+  "RareBlockBudgets", "RareBlockCentered", "RareBoundedExposureCanonical", "RareCanonicalAffineExperiment",
+  "RareCanonicalAnyHDensity", "RareCanonicalBracketLimit", "RareCanonicalBracketRisk",
+  "RareCanonicalCompactScaled", "RareCanonicalDensity", "RareCanonicalGrouped", "RareCanonicalRawPadding",
+  "RareCanonicalStrip", "RareCappedGreedy", "RareCappedStationaryError", "RareCenteredShell",
+  "RareCharacteristicPowerLimit", "RareCommonLikelihood", "RareCompactExperiment", "RareCompareRiskLimit",
+  "RareCompleteScheduleInteriors", "RareContiguousGroup", "RareContinuationLipschitz", "RareCountMarksBorel",
+  "RareCountableShells", "RareCriticalActualDeletion", "RareCriticalActualEarly",
+  "RareCriticalContinuationCap", "RareCriticalDeletionError", "RareCriticalEarlyUniform",
+  "RareCriticalInnovation", "RareCriticalMovingContinuation", "RareCriticalRawSplit",
+  "RareCriticalStationaryBlock", "RareCriticalStripCap", "RareCutoffCharacteristic", "RareCutoffCompound",
+  "RareCutoffCountMoments", "RareCutoffExponentLimit", "RareCutoffGridLaw", "RareCutoffLevyMeasure",
+  "RareCutoffMoment", "RareCutoffMomentAssembly", "RareCutoffPointLaplace", "RareCutoffPointTilt",
+  "RareCutoffPowerMoment", "RareCutoffSecond", "RareCutoffShell", "RareDeletionError", "RareDensityLift",
+  "RareDyadicShellMeasure", "RareDyadicShellSequence", "RareEmissionLp", "RareEntropyCritical",
+  "RareEntropyDrift", "RareEntropyHeavy", "RareEntropyRegular", "RareEntropyRegularEndpoint",
+  "RareEntropyRegularLog", "RareEntropyRegularPhysical", "RareEntropyRegularPullback", "RareExcursion",
+  "RareExcursionComposition", "RareExcursionLiteralKL", "RareExcursionLogCoupling", "RareExcursionStatements",
+  "RareExcursionTerminalMean", "RareExperimentTriangle", "RareExponentialLimit", "RareExtremeRisk",
+  "RareFactorLimit", "RareFiniteCharacteristicGrid", "RareFiniteMinimax", "RareFiniteMinimaxValue",
+  "RareFullShellTiltLaplace", "RareGaussianActualAnyH", "RareGaussianActualKernels", "RareGaussianAnyH",
+  "RareGaussianAnyHEndpoints", "RareGaussianCoefficientPositive", "RareGaussianCriticalRetained",
+  "RareGaussianEmissionExample", "RareGaussianExperiment", "RareGaussianExtreme", "RareGaussianGridKernels",
+  "RareGaussianKernelEndpoints", "RareGaussianKernelRightLimit", "RareGaussianLogCharacteristic",
+  "RareGaussianMinimax", "RareGaussianOriginalExtremes", "RareGaussianProductGrid", "RareGaussianRisk",
+  "RareGaussianStandardization", "RareGridComparison", "RareGridKernel", "RareGridMain", "RareGridRisk",
+  "RareGroupAccepted", "RareGroupCapNorm", "RareGroupClose", "RareGroupComponentLp", "RareGroupDensity",
+  "RareGroupEnvelope", "RareGroupLikelihood", "RareGroupLinearization", "RareGroupMarginal",
+  "RareGroupProductNorm", "RareGroupWindows", "RareGroupedIndependence", "RareGroupedSource",
+  "RareHeavyActualDeletion", "RareHeavyActualEarly", "RareHeavyActualOverlap", "RareHeavyAggregateCriterion",
+  "RareHeavyCap", "RareHeavyDerivativeEnvelope", "RareHeavyEarly", "RareHeavyFixedBlock",
+  "RareHeavyHellinger", "RareHeavyRawSplit", "RareHeavyStationaryBlock", "RareHeavyWordBounds",
+  "RareHeavyWordJoin", "RareHellingerProduct", "RareIidCriticalWordInnovation", "RareIidWordInnovation",
+  "RareInteriorSchedule", "RareJumpMoment", "RareL2Char", "RareL2Series", "RareLeCamCounts",
+  "RareLeCamNullCuts", "RareLeCamQuantization", "RareLeCamWeakBoxes", "RareLeCamWeakUI",
+  "RareLimitRateConsistency", "RareLimitingGaussian", "RareMaskDensity", "RareMovingContinuation",
+  "RareNullOriginalWord", "RareObservedAffineMinimax", "RareObservedPoissonBracketRisk",
+  "RareObservedPoissonEntropy", "RareObservedSufficiency", "RareOmittedEventLimit", "RareOriginalExtremeRisk",
+  "RareOriginalHeavyExtreme", "RarePaddedAffineComparison", "RarePaddedAffineProduct", "RarePaddingKernel",
+  "RarePhysicalCapStationary", "RarePhysicalFamilyApprox", "RarePhysicalFamilyLayout",
+  "RarePhysicalGroupAggregate", "RarePhysicalGroupError", "RarePhysicalGroupHellinger",
+  "RarePhysicalGroupLikelihood", "RarePhysicalGroupNormalize", "RarePhysicalMultiplier",
+  "RarePhysicalReverseEntropy", "RarePhysicalReverseEntropyUniform", "RarePhysicalStripCost",
+  "RarePointLikelihoodFactor", "RarePoissonCountWeight", "RarePoissonDrift", "RarePoissonEntropyMellin",
+  "RarePoissonIntensity", "RarePoissonLikelihoodJoin", "RarePoissonPointSufficiency",
+  "RarePoissonShellInputs", "RareProductPaddingError", "RareRandomizedRiskTransfer",
+  "RareRawAnyHGaussianAssembly", "RareRawAnyHGaussianEndpoints", "RareRawBlockDecomposition",
+  "RareRawCriticalEmission", "RareRawDeletionLaw", "RareRawEntropyBridge", "RareRawExperimentChain",
+  "RareRawExtremeRisk", "RareRawFiniteAffineLimit", "RareRawForcedIntegral", "RareRawFromCanonicalBlocks",
+  "RareRawGaussianAllExposure", "RareRawGaussianAssembly", "RareRawGaussianEndpoints",
+  "RareRawGaussianMinimax", "RareRawGaussianRisk", "RareRawHMM", "RareRawHeavyAssembly",
+  "RareRawHeavyBracketRisk", "RareRawHeavyCompensated", "RareRawHeavyEntropy", "RareRawHeavyPointCompare",
+  "RareRawHeavyPoissonExperiment", "RareRawHeavyTape", "RareRawLiteralKL", "RareRawProductStrip", "RareRawRN",
+  "RareRawRegularEntropy", "RareRawStationaryBlock", "RareRawStationaryJoin", "RareRawStationaryPaddingLimit",
+  "RareRawStationaryProjectionLimit", "RareRawTerminalJoin", "RareRawUniformParameters", "RareRectangles",
+  "RareRegularActualDeletion", "RareRegularActualEarly", "RareRegularDeletion", "RareRegularEarlyUniform",
+  "RareRegularPositive", "RareRegularRawProjection", "RareRegularStationaryBlock", "RareRegularTransport",
+  "RareRegularVariance", "RareRetainedRootArray", "RareRiskWordCoordinates", "RareRootRawProjection",
+  "RareScheduleJoint", "RareScheduledAffineEvent", "RareScheduledAnalyticBudgets", "RareScheduledCostBounds",
+  "RareScheduledPaddingContraction", "RareScheduledPaddingKernel", "RareScheduledStationaryProjection",
+  "RareScheduledStripCosts", "RareScheduledVisibleFactor", "RareSequenceComparison",
+  "RareShellActualProjection", "RareShellLaplace", "RareShellPointProcess", "RareShellSupport",
+  "RareShiftedGroup", "RareSingletonComparison", "RareSpatialFamilyProduct", "RareStationaryAverage",
+  "RareStationaryCharacteristicProduct", "RareStationaryCriticalArray", "RareStationaryHeavyArray",
+  "RareStationaryRegularArray", "RareStationaryResized", "RareStationaryScheduleFactors",
+  "RareStationaryStripBounds", "RareStationaryVisitTail", "RareStripConditional", "RareStripExposureScale",
+  "RareStripGroupEnvelope", "RareStripHellinger", "RareStripScaledCosts", "RareStripStartCard",
+  "RareTriangularAverage", "RareTriangularLocal", "RareVectorMellin", "RareVectorTailTest",
+  "RareVisibleCompactBridge", "RareVisibleModulus", "RareVisibleWeakModulus", "RareWordCoordinates"
+]

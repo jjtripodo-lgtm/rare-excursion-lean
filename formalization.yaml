@@ -1,0 +1,126 @@
+version: "v0.4"
+project:
+  name: "Singular Lyapunov coefficients and the detection of rare hidden bursts"
+  description: >-
+    For products of the random 2x2 matrices of Derrida and Hilhorst with a nonconstant multiplier
+    A >= 0, E[A^k] = 1 for some k > 0 and log A nonarithmetic on A > 0, the first singular term of
+    the Lyapunov exponent is computed at every positive root k. Its coefficient is nonzero exactly
+    when E[A^k log A] is finite. At integer roots the formula is also proved for every law, arithmetic
+    or not, with a renewal function in place of the logarithm and error O(t^k). For an explicit law
+    with E[A^k log A] infinite the exact size of the singular term is given. The same constant
+    governs a hidden Markov chain that rarely enters a burst: the observed experiment converges in Le Cam distance, uniformly on bounded parameter
+    intervals, to a Poisson experiment for 1 < k < 2 and to a Gaussian one at k = 2, both when
+    E[A^k log A] is finite, and to a Gaussian one when E[A^2] < 1. The limiting least testing error and the rate of reverse relative entropy are proved
+    in each regime.
+  authors:
+    - name: "John Tripodo"
+      github: "jjtripodo-lgtm"
+  responsible_maintainers:
+    - name: "John Tripodo"
+      github: "jjtripodo-lgtm"
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.PR", "math.ST"]
+  msc2020: ["60B20", "62F05", "60H25", "60K05", "62M05", "82B44"]
+sources:
+  - title: "Havret's positive-root conjecture for random matrix products and the detection of rare hidden excursions"
+    authors: ["John Tripodo"]
+    type: "paper"
+    relationship: "formalizes"
+    note: "Companion manuscript, December 2026. The compared statements are Theorems 1, 3, 5 and 6 and Corollaries 4 and 7."
+  - title: "Regular expansion for the characteristic exponent of a product of 2x2 random matrices"
+    id: "arXiv:1804.06166"
+    authors: ["Benjamin Havret"]
+    relationship: "background"
+    note: "Source of Conjecture 1.2. Its positive-root part is decided by Theorem 1 with Corollary 2 of the paper. Corollary 2(a) and the vanishing coefficient of the law in Corollary 2(b) are proved in the library and are not among the compared statements. For A > 0, Corollary 7(a) is Havret's Theorem A(2)."
+  - title: "Singular behaviour of certain infinite products of random 2x2 matrices"
+    id: "https://doi.org/10.1088/0305-4470/16/12/013"
+    authors: ["Bernard Derrida", "Hendrik Jan Hilhorst"]
+    relationship: "background"
+  - title: "Singular behavior of the leading Lyapunov exponent of a product of random 2x2 matrices"
+    id: "arXiv:1602.03633"
+    authors: ["Giuseppe Genovese", "Giambattista Giacomin", "Rafael Leon Greenblatt"]
+    relationship: "background"
+    note: "Proves the leading singular term for roots between 0 and 1 under a density assumption."
+  - title: "Truncated moments of perpetuities and a new central limit theorem for GARCH processes without Kesten's regularity"
+    id: "arXiv:2004.12355"
+    authors: ["Adam Jakubowski", "Zbigniew S. Szewczak"]
+    relationship: "background"
+    note: "Leading term of the truncated moment that governs integer roots, under regular variation."
+  - title: "Implicit renewal theory and tails of solutions of random equations"
+    authors: ["Charles M. Goldie"]
+    relationship: "background"
+  - title: "The likelihood ratio test for the number of components in a mixture with Markov regime"
+    id: "https://www.numdam.org/item/PS_2000__4__25_0/"
+    authors: ["Elisabeth Gassiat", "Christine Keribin"]
+    relationship: "background"
+    note: "Contains the information constant of the regular regime."
+related_formalizations: []
+status:
+  scope: "Theorems 1, 3, 5 and 6 and Corollaries 4 and 7 of the paper: every positive nonarithmetic root, every integer root of an arbitrary law, and all three regimes for detection and entropy."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "AI-assisted research and Lean formalization"
+      tool_setup: "Lean 4.36.0 with pinned Mathlib."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "managed cloud workspace"
+  notes: "AI systems were used extensively in the mathematics, the proofs and the text, under human direction."
+fidelity:
+  divergences: "The heavy limiting error is stated as the least error between two Poisson experiments. The Poisson limit is specified by its support, local finiteness and Laplace functional. In the detection statements the information constants are stated through the perpetuity. The other forms in the paper are not among the compared statements."
+review:
+  status: "Checked by AI reviewers and by Lean's comparator. No human proof review is claimed."
+  reviewers: []
+alignment:
+  namespace: "RareExcursionMatrixPublished, RareExcursionRenewalPublished, RareExcursionDetectorPublished, RareExcursionKLPublished"
+  statements:
+    - source: "Theorem 1"
+      lean: "RareExcursionMatrixPublished.matrix_coefficient"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 6 and Corollary 7(a)"
+      lean: "RareExcursionRenewalPublished.renewal_law"
+      module: "Solution"
+      status: "proved"
+    - source: "Corollary 7(b) and (c)"
+      lean: "RareExcursionRenewalPublished.renewal_size"
+      module: "Solution"
+      status: "proved"
+    - source: "The explicit law of Corollary 7(c) satisfies the hypotheses"
+      lean: "RareExcursionRenewalPublished.example_law_exists"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3 and Corollary 4, regular regime"
+      lean: "RareExcursionDetectorPublished.detection_regular"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3 and Corollary 4, critical regime"
+      lean: "RareExcursionDetectorPublished.detection_critical"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3 and Corollary 4, heavy regime"
+      lean: "RareExcursionDetectorPublished.detection_heavy"
+      module: "Solution"
+      status: "proved"
+    - source: "Uniqueness of the Poisson law specified for the heavy limit"
+      lean: "RareExcursionDetectorPublished.poisson_law_unique"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 5, regular regime"
+      lean: "RareExcursionKLPublished.reverse_entropy_regular"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 5, critical regime"
+      lean: "RareExcursionKLPublished.reverse_entropy_critical"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 5, heavy regime"
+      lean: "RareExcursionKLPublished.reverse_entropy_heavy"
+      module: "Solution"
+      status: "proved"
