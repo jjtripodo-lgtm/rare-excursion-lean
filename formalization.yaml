@@ -5,15 +5,18 @@ project:
     For products of the random 2x2 matrices of Derrida and Hilhorst with a nonconstant multiplier
     A >= 0, E[A^k] = 1 for some k > 0 and log A nonarithmetic on A > 0, the coefficient of the
     Lyapunov exponent remainder is computed at scale t^k for noninteger k and t^k log(1/t) for
-    integer k. It is nonzero exactly when E[A^k log A] is finite. Otherwise it is zero and the
+    integer k. It is nonzero exactly when E[A^k log A] is finite; otherwise it is zero and the
     remainder is little-o at the stated scale, without a general claim about its first nonzero order.
-    A separate integer-root renewal law applies also to arithmetic laws and infinite tilted log means,
-    with error O(t^k). It gives the smaller leading order and constant for one explicit infinite-mean
-    law. The same constant
-    governs a hidden Markov chain that rarely enters a burst: the observed experiment converges in Le Cam distance, uniformly on bounded parameter
-    intervals, to a Poisson experiment for 1 < k < 2 and to a Gaussian one at k = 2, both when
-    E[A^k log A] is finite, and to a Gaussian one when E[A^2] < 1. The limiting least testing error and the rate of reverse relative entropy are proved
-    in each regime.
+    An integer-root renewal law also covers arithmetic laws and infinite tilted log means with
+    error O(t^k); one explicit infinite-mean law has a smaller leading order and a separate constant.
+    In the finite-mean case the factor Delta^2/E[A^k log A], where Delta = E[(1+X)^k-X^k]
+    for the perpetuity X, is shared by the singular Lyapunov coefficient and two rare hidden-burst
+    detection limits, with regime-specific prefactors: Poisson for 1 < k < 2 and Gaussian at k = 2.
+    The regular Gaussian limit for E[A^2] < 1 instead has the variance-based information constant
+    Var((1-q)X/q)(1+q)/(1-q), and does not require a positive moment root.
+    Convergence of the observed experiment in Le Cam distance is uniform on bounded parameter
+    intervals; the limiting least testing error and rate of reverse relative entropy are proved in
+    all three detection regimes.
   authors:
     - name: "John Tripodo"
       github: "jjtripodo-lgtm"
