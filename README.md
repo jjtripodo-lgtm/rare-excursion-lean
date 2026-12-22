@@ -4,9 +4,9 @@ John Tripodo · Lean 4.36.0 · Apache-2.0
 
 A sensor records noise. Now and then a hidden system switches on for a while and changes the
 readings. How many readings are needed to tell whether this ever happens? When rare large bursts
-dominate, the answer depends on one constant, and the same constant gives the first singular
-coefficient of the Lyapunov exponent of a product of random 2×2 matrices studied by Derrida and
-Hilhorst.
+dominate, the answer depends on one constant. The same constant determines the coefficient at
+the specified singular scale of the Lyapunov exponent of a product of random 2×2 matrices studied
+by Derrida and Hilhorst.
 
 This repository proves the main theorems of the paper *Havret's positive-root conjecture for random
 matrix products and the detection of rare hidden excursions*.
@@ -18,18 +18,20 @@ begin with `RareExcursion`.
 
 | Paper | Statement | Content |
 |---|---|---|
-| Theorem 1 | `MatrixPublished.matrix_coefficient` | The singular term of the exponent at every positive nonarithmetic root. It is nonzero exactly when the tilted log mean is finite. |
-| Theorem 6, Corollary 7(a) | `RenewalPublished.renewal_law` | The singular term at every integer root, for every law. A renewal function replaces the logarithm. |
-| Corollary 7(b), (c) | `RenewalPublished.renewal_size` | The size of that term. It has the order of Theorem 1 exactly when the tilted log mean is finite. For one explicit law with infinite mean, the exact smaller order and its constant. |
+| Theorem 1 | `MatrixPublished.matrix_coefficient` | The coefficient of the exponent remainder at scale t^k (noninteger k) or t^k log(1/t) (integer k), for every positive nonarithmetic moment root. It is nonzero exactly when the tilted log mean is finite; otherwise the remainder is little-o at that scale and its first nonzero order is not specified by Theorem 1. |
+| Theorem 6, Corollary 7(a) | `RenewalPublished.renewal_law` | The integer-root renewal asymptotic for every nonconstant law covered by Theorem 6, including arithmetic laws and infinite tilted means. Its signed-divergence consequence for strictly positive multipliers adapts Havret's Theorem A(2). |
+| Corollary 7(b), (c) | `RenewalPublished.renewal_size` | The remainder has the order of Theorem 1 exactly when the tilted log mean is finite. For one explicit infinite-mean law, its smaller leading order and constant. |
 | | `RenewalPublished.example_law_exists` | That explicit law satisfies the hypotheses. |
 | Theorem 3, Corollary 4 | `DetectorPublished.detection_regular`, `detection_critical`, `detection_heavy` | The Gaussian or Poisson limit of the observed experiment in Le Cam distance, and the limit of the least testing error. |
-| | `DetectorPublished.poisson_law_unique` | The three conditions used to specify the Poisson limit determine its law. |
+| | `DetectorPublished.poisson_law_unique` | For intensities supported on (0,∞) with finite mass on every (s,∞), s > 0, the bounded-test Laplace characterization determines the law. |
 | Theorem 5 | `KLPublished.reverse_entropy_regular`, `reverse_entropy_critical`, `reverse_entropy_heavy` | The rate of the relative entropy of pure noise from the hidden Markov record. |
 
 Three things are written differently from the paper.
 
-- The Poisson limit is specified by three conditions. `poisson_law_unique` shows that they determine
-  its law.
+- The Poisson limit is specified by probability, support and finite upper tails of its realizations,
+  matching support and upper-tail finiteness of its intensity, and a Laplace identity for bounded
+  nonnegative measurable tests vanishing on (-∞,s] for some s > 0. `poisson_law_unique` proves
+  that the conditions determine its law.
 - In the heavy regime the limiting testing error is the least error between two Poisson
   experiments. The paper rewrites it as an expectation of the likelihood ratio.
 - In the detection statements the information constants use the perpetuity. The paper also gives

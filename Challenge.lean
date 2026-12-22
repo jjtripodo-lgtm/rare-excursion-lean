@@ -23,13 +23,13 @@ public import Mathlib.Probability.Kernel.Composition.CompNotation
 Eleven statements from the paper, written from Mathlib alone. Each part gives the definitions first
 and one `...Statement` proposition per result; the theorems themselves are at the end of each part.
 
-1. `matrix_coefficient`: the first singular term of the Lyapunov exponent (Theorem 1).
+1. `matrix_coefficient`: the Lyapunov coefficient at the specified power/log scales (Theorem 1).
 2. `renewal_law`: the singular term at every integer root, for every law (Theorem 6 and
    Corollary 7(a)). `renewal_size`: the size of that term (Corollary 7(b) and (c)).
    `example_law_exists`: the explicit law in part (c) satisfies the hypotheses.
 3. `detection_regular`, `detection_critical`, `detection_heavy`: the limits of the hidden-burst
    experiment and of its least testing error (Theorem 3 and Corollary 4).
-   `poisson_law_unique`: the three conditions used for the Poisson limit determine its law.
+   `poisson_law_unique`: the bounded-test characterization of the Poisson limit determines its law.
 4. `reverse_entropy_regular`, `reverse_entropy_critical`, `reverse_entropy_heavy`: the rates of
    reverse relative entropy (Theorem 5).
 -/
@@ -464,21 +464,26 @@ def CriticalStatement : Prop :=
 noncomputable def powerIntensity (k C : ℝ) : Measure ℝ :=
   (volume.restrict (Ioi (0:ℝ))).withDensity (fun x => ENNReal.ofReal (C*x^(-1-k)))
 
-/-- N is the law of a Poisson random measure of intensity Λ on (0,∞). Almost surely the measure has
-no mass on (-∞,0] and finite mass on every (s,∞) with s > 0, and its Laplace functional is the
-Poisson one for every nonnegative measurable test function vanishing below some s > 0. The first
-condition rules out extra mass at or below zero, which these test functions cannot see; the second
-makes every integral in the Laplace functional finite for bounded test functions. -/
+/-- N is the law of a Poisson random measure of intensity Λ on (0,∞).
+Both the intensity and almost every realization have no mass on (-∞,0] and finite mass on every
+(s,∞), s > 0. Its Laplace functional is the Poisson one for every bounded nonnegative
+measurable test function which is zero on (-∞,s] for some s > 0. The boundedness and upper-tail
+finiteness make the inner integral finite almost surely, and the intensity integral finite. -/
 def IsPoissonLaw (N : Measure (Measure ℝ)) (Λ : Measure ℝ) : Prop :=
   IsProbabilityMeasure N ∧
   (∀ᵐ m ∂N, m (Iic 0) = 0 ∧ ∀ s > 0, m (Ioi s) < ∞) ∧
-  ∀ (f : ℝ → ℝ), Measurable f → (∀ x, 0 ≤ f x) → ∀ s > 0, (∀ x ≤ s, f x = 0) →
+  Λ (Iic 0) = 0 ∧
+  (∀ s > 0, Λ (Ioi s) < ∞) ∧
+  ∀ (f : ℝ → ℝ), Measurable f → (∀ x, 0 ≤ f x) →
+    (∃ M : ℝ, ∀ x, f x ≤ M) → ∀ s > 0, (∀ x ≤ s, f x = 0) →
     (∫ m, Real.exp (-(∫⁻ x, ENNReal.ofReal (f x) ∂m).toReal) ∂N) =
       Real.exp (∫ x, (Real.exp (-f x)-1) ∂Λ)
 
-/-- The three conditions above determine the law completely. -/
+/-- With the indicated intensity support and tail finiteness, these conditions determine the
+Poisson law completely. -/
 def PoissonLawUnique : Prop :=
-  ∀ (Λ : Measure ℝ) (N N' : Measure (Measure ℝ)), IsPoissonLaw N Λ → IsPoissonLaw N' Λ → N = N'
+  ∀ (Λ : Measure ℝ) (N N' : Measure (Measure ℝ)), Λ (Iic 0) = 0 →
+    (∀ s > 0, Λ (Ioi s) < ∞) → IsPoissonLaw N Λ → IsPoissonLaw N' Λ → N = N'
 
 /-- Heavy case: moment root 1 < k < 2. The limit observes a Poisson random measure of intensity
 (1+hx)ν(dx) with ν(dx) = τ c^k (Δ²/E[A^k log A]) x^(-1-k) dx, and the limiting error is that of

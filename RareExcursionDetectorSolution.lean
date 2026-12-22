@@ -76,12 +76,15 @@ private theorem moments_squash {N : Measure (Measure ℝ)} {Λ : Measure ℝ} (h
     (t : ι → ℕ) :
     (∫ m, ∏ i, (squash A m i : ℝ)^(t i) ∂N) =
       Real.exp (∫ x, (Real.exp (-(∑ i, (A i).indicator (fun _ => (t i : ℝ)) x))-1) ∂Λ) := by
-  obtain ⟨_, hmass, hlap⟩ := hN
+  obtain ⟨_, hmass, _, _, hlap⟩ := hN
   have mf : Measurable (fun x => ∑ i, (A i).indicator (fun _ => (t i : ℝ)) x) :=
     Finset.measurable_sum _ fun i _ => measurable_const.indicator (hA i)
   have f0 : ∀ x i, 0 ≤ (A i).indicator (fun _ => (t i : ℝ)) x := fun x i =>
     indicator_nonneg (fun _ _ => Nat.cast_nonneg _) x
-  rw [← hlap _ mf (fun x => Finset.sum_nonneg fun i _ => f0 x i) s hs
+  have fbd : ∃ M : ℝ, ∀ x, (∑ i, (A i).indicator (fun _ => (t i : ℝ)) x) ≤ M := by
+    refine ⟨∑ i, (t i : ℝ), fun x => Finset.sum_le_sum fun i _ => ?_⟩
+    exact indicator_le_self' (fun _ _ => Nat.cast_nonneg _) _
+  rw [← hlap _ mf (fun x => Finset.sum_nonneg fun i _ => f0 x i) fbd s hs
     (fun x hx => Finset.sum_eq_zero fun i _ => indicator_of_notMem
       (fun h => absurd (hAs i h) (not_lt.2 hx)) _)]
   refine integral_congr_ae (hmass.mono fun m hm => ?_)
@@ -188,7 +191,7 @@ private theorem marginal_ext {N N' : Measure (Measure ℝ)} {Λ : Measure ℝ} (
 end uniqueness
 
 theorem poissonLaw_unique : PoissonLawUnique := by
-  intro Λ N N' hN hN'
+  intro Λ N N' _ _ hN hN'
   have := hN.1
   have := hN'.1
   let Φ (m : Measure ℝ) (s : {s : Set ℝ // MeasurableSet s}) : ℝ≥0∞ := m s
@@ -606,6 +609,32 @@ private theorem process_mass {k R : ℝ} (hk : 0 < k) (hR : 0 < R) (f : Measure 
   obtain ⟨j, hj⟩ := exists_nat_one_div_lt hs
   exact (measure_mono (Ioi_subset_Ioi hj.le)).trans_lt (hm.2 j)
 
+open RareCutoffCompound in
+private theorem tilted_intensity_mass {k R h : ℝ} (hk : 1 < k) (hR : 0 < R)
+    (hh : 0 ≤ h) :
+    let Λ := (powerIntensity k R).withDensity (fun x => ENNReal.ofReal (1+h*x))
+    Λ (Iic 0) = 0 ∧ ∀ s > 0, Λ (Ioi s) < ∞ := by
+  change ((RarePoissonIntensity.intensity k R).withDensity
+    (fun x => ENNReal.ofReal (1+h*x))) (Iic 0) = 0 ∧
+      ∀ s > 0, ((RarePoissonIntensity.intensity k R).withDensity
+        (fun x => ENNReal.ofReal (1+h*x))) (Ioi s) < ∞
+  constructor
+  · exact (withDensity_absolutelyContinuous _ _)
+      (RarePoissonIntensity.intensity_no_nonpositive k R)
+  · intro s hs
+    have := levyCut_finite (zero_lt_one.trans hk) hR.le hs
+    have hInt : Integrable (fun x : ℝ => 1+h*x) (levyCut k R s) :=
+      (integrable_const (1:ℝ)).add ((cutoff_linear_integrable (R := R) hk hs).const_mul h)
+    have hNonneg : 0 ≤ᵐ[levyCut k R s] fun x : ℝ => 1+h*x := by
+      filter_upwards [ae_restrict_mem (μ := RarePoissonIntensity.intensity k R)
+        measurableSet_Ioi] with x hx
+      have hx0 : 0 < x := hs.trans hx
+      positivity
+    rw [withDensity_apply _ measurableSet_Ioi]
+    change (∫⁻ x, ENNReal.ofReal (1+h*x) ∂levyCut k R s) < ∞
+    rw [← ofReal_integral_eq_lintegral_ofReal hInt hNonneg]
+    exact ENNReal.ofReal_lt_top
+
 theorem detection_heavy : HeavyStatement.{u} := by
   intro Y _ μ ν _ _ r q k hr hq hq1 hk1 hk2 hroot
   obtain ⟨y₀⟩ : Nonempty Y := nonempty_of_isProbabilityMeasure μ
@@ -641,7 +670,9 @@ theorem detection_heavy : HeavyStatement.{u} := by
       ((RareCutoffCompound.fullTape k R).map RareCutoffCompound.shellPointProcess) (L h)
     have hobs := observation_probability μ ν (H := H) hq.le hq1 n
     refine ⟨Q, fun h hh => ⟨hL h hh, process_mass (zero_lt_one.trans hk1) hRpos (L h),
-      fun f mf f0 s hs hfs => ?_⟩, fun δ hδ => ?_, ?_⟩
+      (tilted_intensity_mass hk1 hRpos hh.1).1,
+      (tilted_intensity_mass hk1 hRpos hh.1).2,
+      fun f mf f0 _ s hs hfs => ?_⟩, fun δ hδ => ?_, ?_⟩
     · obtain ⟨j, hj⟩ := exists_nat_one_div_lt hs
       exact hLap h hh f mf f0 j fun x hx => hfs x (hx.trans hj.le)
     · filter_upwards [hcmp δ hδ] with a ha

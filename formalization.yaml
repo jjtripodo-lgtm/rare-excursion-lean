@@ -3,11 +3,13 @@ project:
   name: "Singular Lyapunov coefficients and the detection of rare hidden bursts"
   description: >-
     For products of the random 2x2 matrices of Derrida and Hilhorst with a nonconstant multiplier
-    A >= 0, E[A^k] = 1 for some k > 0 and log A nonarithmetic on A > 0, the first singular term of
-    the Lyapunov exponent is computed at every positive root k. Its coefficient is nonzero exactly
-    when E[A^k log A] is finite. At integer roots the formula is also proved for every law, arithmetic
-    or not, with a renewal function in place of the logarithm and error O(t^k). For an explicit law
-    with E[A^k log A] infinite the exact size of the singular term is given. The same constant
+    A >= 0, E[A^k] = 1 for some k > 0 and log A nonarithmetic on A > 0, the coefficient of the
+    Lyapunov exponent remainder is computed at scale t^k for noninteger k and t^k log(1/t) for
+    integer k. It is nonzero exactly when E[A^k log A] is finite. Otherwise it is zero and the
+    remainder is little-o at the stated scale, without a general claim about its first nonzero order.
+    A separate integer-root renewal law applies also to arithmetic laws and infinite tilted log means,
+    with error O(t^k). It gives the smaller leading order and constant for one explicit infinite-mean
+    law. The same constant
     governs a hidden Markov chain that rarely enters a burst: the observed experiment converges in Le Cam distance, uniformly on bounded parameter
     intervals, to a Poisson experiment for 1 < k < 2 and to a Gaussian one at k = 2, both when
     E[A^k log A] is finite, and to a Gaussian one when E[A^2] < 1. The limiting least testing error and the rate of reverse relative entropy are proved
@@ -31,8 +33,8 @@ sources:
   - title: "Regular expansion for the characteristic exponent of a product of 2x2 random matrices"
     id: "arXiv:1804.06166"
     authors: ["Benjamin Havret"]
-    relationship: "background"
-    note: "Source of Conjecture 1.2. Its positive-root part is decided by Theorem 1 with Corollary 2 of the paper. Corollary 2(a) and the vanishing coefficient of the law in Corollary 2(b) are proved in the library and are not among the compared statements. For A > 0, Corollary 7(a) is Havret's Theorem A(2)."
+    relationship: "adapts"
+    note: "Havret's Theorem A(2) proves, for strictly positive multipliers at an integer moment root, that the signed remainder after the regular polynomial dominates every fixed multiple of t^k (and is O(t^k log(1/t)), with t = epsilon^2). The compared Corollary 7(a) recovers that lower-bound conclusion by a different proof, allowing A = 0. Theorem 6 gives an explicit renewal-function asymptotic with error O(t^k), and Corollary 7(b)-(c) identifies the finite-mean coefficient and a smaller infinite-mean order for one explicit law. Havret's Conjecture 1.2 is the source of the positive-root question decided by Theorem 1 and Corollary 2; Corollary 2 is not among the compared statements."
   - title: "Singular behaviour of certain infinite products of random 2x2 matrices"
     id: "https://doi.org/10.1088/0305-4470/16/12/013"
     authors: ["Bernard Derrida", "Hendrik Jan Hilhorst"]
@@ -73,7 +75,7 @@ automation:
         hardware: "managed cloud workspace"
   notes: "AI systems were used extensively in the mathematics, the proofs and the text, under human direction."
 fidelity:
-  divergences: "The heavy limiting error is stated as the least error between two Poisson experiments. The Poisson limit is specified by its support, local finiteness and Laplace functional. In the detection statements the information constants are stated through the perpetuity. The other forms in the paper are not among the compared statements."
+  divergences: "The heavy limiting error is stated as the least error between two Poisson experiments. The Poisson limit is specified by probability, support and finite upper-tail mass of the realizations and the intensity on (0, infinity), and its Laplace functional on bounded nonnegative measurable tests vanishing on (-infinity, s] for some s > 0. In the detection statements the information constants are stated through the perpetuity. The other forms in the paper are not among the compared statements."
 review:
   status: "Checked by AI reviewers and by Lean's comparator. No human proof review is claimed."
   reviewers: []
